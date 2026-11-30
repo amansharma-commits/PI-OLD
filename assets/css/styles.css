@@ -285,7 +285,10 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  padding: 12px clamp(20px, 5.56vw, 80px);
+  /* Same width and side gutter as the page's .container, so the logo lines up with the banner edge */
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 20px var(--gutter);
 }
 
 /* Logo lockup */
@@ -295,16 +298,57 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
   gap: 12px;
   flex-shrink: 0;
 }
+/* Project Inclusion is the secondary mark: smaller, set off by a thin divider from the primary Rupantar logo */
+.brand {
+  position: relative;
+  padding-left: 16px;
+}
+/* Short vertical divider, centred on the logo (shorter than the logo's full height) */
+.brand::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 80px;
+  transform: translateY(-50%);
+  background: rgba(27, 43, 91, 0.18);
+}
 .brand img {
-  width: 96px;
+  width: auto;
   height: 96px;
+  border-radius: 0;
+  object-fit: contain;
   border-radius: 20px;
   object-fit: cover;
   transition: transform 0.5s var(--ease-out);
 }
 .brand:hover img { transform: rotate(-4deg) scale(1.04); }
-.brand-text {
+/* Rupantar + Project Inclusion logos as one compact group, so the header spacing does not
+   push them apart */
+.brand-group {
   display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* Rupantar partner logo, beside the Project Inclusion lockup */
+.brand-partner {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+.brand-partner img {
+  width: auto;
+  height: 96px;
+  object-fit: contain;
+  transition: transform 0.5s var(--ease-out);
+}
+.brand-partner:hover img { transform: scale(1.05); }
+/* The "PROJECT INCLUSION" text beside the logo is hidden; the logo links home and keeps its aria-label */
+.brand-text {
+  display: none;
   flex-direction: column;
   font-size: 16px;
   font-weight: 700;
@@ -481,7 +525,7 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
 @media (max-width: 1200px) {
   .nav-toggle { display: block; margin-left: -12px; } /* menu button sits right of "Log in", closer to it */
   .btn-login { margin-left: auto; }                    /* "Log in" + menu button pushed to the right edge */
-  .header-inner { padding-block: 12px; }
+  .header-inner { padding-block: 18px; }
   .site-nav {
     /* Hangs directly under the header whatever its height (a fixed offset left a strip of
        page showing between the header and the open menu) */
@@ -524,8 +568,12 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
 
 @media (max-width: 640px) {
   .header-inner { gap: 12px; }
-  .brand img { width: 56px; height: 56px; border-radius: 12px; }
+  .brand img { height: 44px; border-radius: 0; }
+  .brand { padding-left: 16px; }
+  .brand::before { height: 46px; }
   .brand-text { font-size: 14px; line-height: 20px; }
+  .brand-partner img { width: auto; height: 44px; }
+  .brand-partner { margin-left: 0; }
   .btn-login { height: 38px; padding: 8px 20px; font-size: 14px; }
 }
 
@@ -1522,6 +1570,20 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
   .partners-head { flex-direction: column; align-items: flex-start; }
   .footer-contact { flex-basis: auto; }
   .footer-links { flex-direction: column; gap: 40px; }
+}
+
+/* Very narrow phones: keep the header inside the screen by making the partner logo smaller */
+@media (max-width: 360px) {
+  .brand-partner img { width: auto; height: 34px; }
+  .brand img { height: 36px; }
+  .header-inner { gap: 8px; }
+}
+@media (max-width: 340px) {
+  .brand img { height: 32px; }
+  .brand-partner img { width: auto; height: 34px; }
+  .brand-partner { margin-left: 0; }
+  .brand-text { font-size: 12px; line-height: 16px; }
+  .btn-login { padding: 8px 14px; }
 }
 
 /* Very narrow phones: two stat columns are too tight for "IRR NGO 2", so stack them */

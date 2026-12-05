@@ -467,11 +467,13 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
 }
 .video-modal__close:hover { background: var(--orange); color: var(--white); transform: rotate(90deg); }
 
-/* Header links have no underline; the active and hovered link is bold orange */
+/* Header links: hover is bold orange; the active link also gets an underline */
 .nav-link::after { display: none; }
 .nav-link:hover,
 .nav-link:focus-visible,
 .nav-link.is-active { font-weight: 700; }
+/* The section in view gets an orange underline; hover stays bold orange without one */
+.nav-link.is-active::after { display: block; transform: scaleX(1); transform-origin: left center; }
 
 /* Log in CTA */
 .btn-login {
@@ -1722,43 +1724,35 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
   font-size: 16px;
   line-height: 1.5;
   color: var(--white);
-  text-wrap: balance;      /* even line lengths, no lone word on the last line */
-  max-width: 46ch;
+  text-wrap: pretty;       /* no lone word on the last line */
+  max-width: 100%;
+}
+/* Address: first line ends after "Marg," and the rest starts on a new line.
+   The line is kept whole only where the column is wide enough (about 1200px+). */
+@media (min-width: 641px) {
+  .addr-l1 { display: block; }
+}
+@media (min-width: 1200px) {
+  .addr-l1 { white-space: nowrap; }
 }
 .footer-web { font-size: 16px; line-height: 1.5; color: var(--orange); }
 .footer-web a { color: var(--orange); text-decoration: none; }
-/* Footer bottom bar: copyright and legal link on one centred line,
-   split by the same orange bar used between the web links above */
-.footer-legal-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 0;
-  font-size: 14px;
-}
-.footer-legal-row p { margin: 0; }
-.footer-legal { display: flex; align-items: center; }
-.footer-legal::before {
-  content: "";
-  width: 1px;
-  height: 14px;
-  margin: 0 16px;
-  background: var(--orange);
-  opacity: 0.8;
-}
+/* Privacy Policy link: a quiet line under the web links */
+.footer-legal { display: flex; justify-content: center; }
 .footer-legal-link {
-  color: var(--white);
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 16px;
   text-decoration: none;
   transition: color 0.2s ease;
 }
-.footer-legal-link:hover,
-.footer-legal-link[aria-current="page"] { color: var(--orange); }
-@media (max-width: 520px) {
-  .footer-legal-row { flex-direction: column; gap: 10px; }
-  .footer-legal::before { display: none; }
-}
+.footer-legal-link svg { transition: transform 0.2s ease; }
+.footer-legal-link:hover svg { transform: translate(2px, -2px); }
+.footer-legal-link[aria-current="page"] { color: var(--white); }
+.footer-legal-link:hover { color: var(--orange); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .footer-web a:hover { text-decoration: underline; }
 .footer-web-sep { margin: 0 10px; color: var(--orange); opacity: 0.6; }
 /* The map is a link to Google Maps (opens in a new tab) */
@@ -1798,13 +1792,15 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.6;
-  color: var(--footer-muted);
+  color: var(--white);
 }
-.footer-rule { width: 100%; height: 3px; margin: 0 0 8px; border: 0; border-radius: 3px; background: rgba(255, 255, 255, 0.35); }
+.footer-rule { width: 100%; height: 6px; margin: 0 0 16px; border: 0; border-radius: 6px; background: var(--white); }
+.footer-bottom p { margin: 0; }
 
 @media (max-width: 960px) {
   .footer-inner { grid-template-columns: 1fr; gap: 40px; }

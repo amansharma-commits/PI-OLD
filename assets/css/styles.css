@@ -1922,7 +1922,10 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
   border-bottom: 1px solid #d4d5d6;
   scroll-margin-top: 24px;
 }
-.policy-section:last-child { border-bottom: 0; margin-bottom: 0; }
+.policy-section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.policy-section:last-child > :last-child { margin-bottom: 0; }
+/* Space between the last section and the footer */
+.policy-layout { padding-bottom: clamp(40px, 4.45vw, 64px); }
 .policy-section h2 {
   /* Badge lines up with the FIRST line of the heading, even when it wraps */
   --h2-size: clamp(20px, 2vw, 28px);

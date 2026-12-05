@@ -473,7 +473,18 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
 .nav-link:focus-visible,
 .nav-link.is-active { font-weight: 700; }
 /* The section in view gets an orange underline; hover stays bold orange without one */
-.nav-link.is-active::after { display: block; transform: scaleX(1); transform-origin: left center; }
+/* Desktop only: a short underline the width of the word, close under it
+   (the link has 25px side padding and 12px bottom padding for a bigger click area) */
+@media (min-width: 1201px) {
+  .nav-link.is-active::after {
+    display: block;
+    left: 25px;
+    right: 25px;
+    bottom: 7px;
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
 
 /* Log in CTA */
 .btn-login {

@@ -1727,39 +1727,37 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
 }
 .footer-web { font-size: 16px; line-height: 1.5; color: var(--orange); }
 .footer-web a { color: var(--orange); text-decoration: none; }
-/* Footer bottom bar: copyright on the left, legal links on the right */
+/* Footer bottom bar: copyright and legal link on one centred line,
+   split by the same orange bar used between the web links above */
 .footer-legal-row {
-  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
+  justify-content: center;
   flex-wrap: wrap;
+  gap: 6px 0;
   font-size: 14px;
 }
 .footer-legal-row p { margin: 0; }
-.footer-legal { display: flex; gap: 20px; }
+.footer-legal { display: flex; align-items: center; }
+.footer-legal::before {
+  content: "";
+  width: 1px;
+  height: 14px;
+  margin: 0 16px;
+  background: var(--orange);
+  opacity: 0.8;
+}
 .footer-legal-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   color: var(--white);
   font-weight: 700;
   text-decoration: none;
   transition: color 0.2s ease;
 }
-.footer-legal-link::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--orange);
-}
 .footer-legal-link:hover,
 .footer-legal-link[aria-current="page"] { color: var(--orange); }
-.footer-legal-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 640px) {
-  .footer-legal-row { flex-direction: column-reverse; justify-content: center; text-align: center; }
+@media (max-width: 520px) {
+  .footer-legal-row { flex-direction: column; gap: 10px; }
+  .footer-legal::before { display: none; }
 }
 .footer-web a:hover { text-decoration: underline; }
 .footer-web-sep { margin: 0 10px; color: var(--orange); opacity: 0.6; }

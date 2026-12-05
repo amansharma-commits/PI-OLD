@@ -1763,9 +1763,6 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
 .footer-legal-link:hover svg { transform: translate(2px, -2px); }
 .footer-legal-link[aria-current="page"] { color: var(--white); }
 .footer-legal-link:hover { color: var(--orange); }
-@media (min-width: 961px) {
-  .footer-legal-link { font-size: 14px; }  /* desktop: 2px smaller than phones */
-}
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .footer-web a:hover { text-decoration: underline; }
 .footer-web-sep { margin: 0 10px; color: var(--orange); opacity: 0.6; }
@@ -1884,7 +1881,7 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
   padding-bottom: var(--section-y);
 }
 
-.policy-body { font-size: 18px; line-height: 1.6; color: var(--ink-soft); }
+.policy-body { font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
 .policy-body p { margin: 0 0 16px; }
 .policy-intro {
   padding: 28px 32px;

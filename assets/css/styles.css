@@ -1939,7 +1939,7 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
   color: var(--white);
   font-size: 16px;
 }
-.policy-section h3 { margin: 28px 0 10px; font-size: 22px; color: var(--orange); }
+.policy-section h3 { margin: 28px 0 10px; font-size: 22px; color: var(--ink); }
 .policy-section ul { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
 .policy-section li { position: relative; padding-left: 26px; }
 .policy-section li::before {
@@ -1962,6 +1962,7 @@ p, h1, h2, h3, figure, blockquote { margin: 0; }
 @media (max-width: 640px) {
   .policy-hero-card { min-height: 240px; border-radius: 28px; }
   .policy-hero-copy h1 { font-size: 26px; }
+  .policy-toc { display: none; }  /* phones: no contents list, the policy starts right away */
   .policy-intro { padding: 22px 20px; }
   .policy-body { font-size: 16px; }
   .policy-crumbs { font-size: 16px; }
